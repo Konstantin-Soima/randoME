@@ -13,5 +13,6 @@ struct RandoMEApp: App {
         WindowGroup {
             ContentView()
         }
+        .windowResizability(.contentSize)
     }
 }

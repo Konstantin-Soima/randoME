@@ -7,14 +7,41 @@
 
 import SwiftUI
 
+private struct Choice: Identifiable {
+    let id = UUID()
+    var text = ""
+}
+
 struct ContentView: View {
+    @State private var choices = [Choice(), Choice()]
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
+        HStack(spacing: 0) {
+            VStack(spacing: 0) {
+                ForEach(Array($choices.enumerated()), id: \.element.id) { index, $choice in
+                    TextField("Answer \(index + 1)", text: $choice.text)
+                        .textFieldStyle(.plain)
+                        .padding(12)
+                    Divider()
+                }
+                Button {
+                    choices.append(Choice())
+                } label: {
+                    Image(systemName: "plus")
+                        .frame(maxWidth: .infinity)
+                        .padding(12)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
+            .frame(width: 240)
+
+            Divider()
+
+            Color.clear
+                .frame(width: 240)
         }
-        .padding()
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 
